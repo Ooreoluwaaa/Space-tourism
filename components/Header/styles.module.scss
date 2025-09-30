@@ -1,0 +1,251 @@
+@use "@/styles/fonts";
+@use "@/styles/mixins" as *;
+
+.nav {
+  position: absolute;
+  width: 95%;
+  height: 96px;
+  top: 40px;
+  margin: auto auto;
+  left: 0;
+  right: 0;
+  @include flex(center, space-between, row);
+  box-sizing: border-box;
+
+  @include respondMax(mobile) {
+    position: static;
+    width: 100%;
+    height: auto;
+    padding: 10px;
+    background-color: black;
+  }
+
+  .line {
+    position: absolute;
+    opacity: 0.25;
+    width: 473px;
+    height: 1px;
+    left: 80px;
+    top: 46px;
+    background: #ffffff;
+    mix-blend-mode: normal;
+    opacity: 0.25;
+    z-index: 5;
+
+    @include respondMax(sm-desktop) {
+      width: 30%;
+      left: 10%;
+    }
+
+    @include respondMax(mobile) {
+      display: none;
+    }
+  }
+
+  .desktop_nav {
+    height: 90%;
+    width: 60%;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    @include flex(center, space-evenly, row);
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(20px);
+
+    @include respondMax(sm-desktop) {
+      height: 60%;
+    }
+
+    @include respondMax(mobile) {
+      display: none;
+    }
+
+    a {
+      position: relative;
+      width: max-content;
+      height: 90%;
+      color: white;
+      text-decoration: none;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 16px;
+      padding: 5px;
+      display: grid;
+      place-items: center;
+      letter-spacing: 2.7px;
+      box-sizing: border-box;
+      text-transform: capitalize;
+      cursor: pointer;
+
+      @include respondMax(sm-desktop) {
+        font-size: 12px;
+        text-align: center;
+      }
+
+      &::after {
+        position: absolute;
+        content: "";
+        background: white;
+        bottom: 0;
+        right: 0;
+        height: 2px;
+        width: 0%;
+        transition: 300ms ease-in-out;
+      }
+      &:hover::after {
+        width: 100%;
+        left: 0;
+      }
+      &.active_tab {
+        &::after {
+          position: absolute;
+          content: "";
+          background: white;
+          bottom: 0;
+          right: 0;
+          height: 2px;
+          width: 100%;
+          transition: 300ms ease-in-out;
+        }
+        &:hover::after {
+          width: 100%;
+          left: 0;
+        }
+      }
+    }
+  }
+
+  .hamburger_container {
+    @include flex;
+    position: absolute;
+    right: 3%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    display: none;
+
+    @include respondMax(mobile) {
+      display: inherit;
+    }
+
+    .hamburger {
+      background-color: white;
+      width: 30px;
+      height: 2px;
+      cursor: pointer;
+      transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1);
+
+      &::before,
+      &::after {
+        position: absolute;
+        content: "";
+        width: 20px;
+        height: 2px;
+        background-color: white;
+        transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      &::before {
+        top: 15px;
+        right: 10px;
+      }
+      &::after {
+        bottom: 15px;
+      }
+
+      &.active {
+        background-color: inherit;
+
+        &::before {
+          width: 30px;
+          top: 25px;
+          transform: rotate(135deg);
+        }
+
+        &::after {
+          width: 30px;
+          top: 25px;
+          transform: rotate(225deg);
+        }
+      }
+    }
+  }
+
+  .mobile_nav {
+    position: absolute;
+    @include flex(center, space-around, column);
+    left: 0px;
+    top: 0px;
+    height: 100vh;
+    width: 250px;
+    background-color: black;
+    box-sizing: border-box;
+    color: white;
+    z-index: 50;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-200px);
+    transition: all 0.5s ease-in-out;
+
+    @include respondMin(mobile) {
+      display: none;
+    }
+
+    &.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0px);
+
+      a {
+        position: relative;
+        width: max-content;
+        height: max-content;
+        color: white;
+        text-decoration: none;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 16px;
+        padding: 5px;
+        display: grid;
+        place-items: center;
+        letter-spacing: 2.7px;
+        box-sizing: border-box;
+        text-transform: capitalize;
+        cursor: pointer;
+
+        &::after {
+          position: absolute;
+          content: "";
+          background: white;
+          bottom: 0;
+          right: 0;
+          height: 2px;
+          width: 0%;
+          transition: 300ms ease-in-out;
+        }
+        &:hover::after {
+          width: 100%;
+          left: 0;
+        }
+        &.active_tab {
+          &::after {
+            position: absolute;
+            content: "";
+            background: white;
+            bottom: 0;
+            right: 0;
+            height: 2px;
+            width: 100%;
+            transition: 300ms ease-in-out;
+          }
+          &:hover::after {
+            width: 100%;
+            left: 0;
+          }
+        }
+      }
+    }
+
+    a {
+      display: none;
+    }
+  }
+}
